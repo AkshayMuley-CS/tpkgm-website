@@ -1,0 +1,55 @@
+.navbar {
+  background-color: var(--color-white);
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.navContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.logoDark {
+  color: var(--color-charcoal);
+}
+
+.logoGreen {
+  color: var(--color-deep-green);
+}
+
+.navLinks {
+  display: flex;
+  gap: 2rem;
+}
+
+.link {
+  font-weight: 500;
+  color: var(--color-dark-gray);
+  transition: color var(--transition-fast);
+}
+
+.link:hover {
+  color: var(--color-deep-green);
+}
+
+.navAction {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .navLinks {
+    display: none; /* In a real app we would add a hamburger menu, keeping it simple for now or adding it later */
+  }
+}

@@ -1,0 +1,79 @@
+.pageHeader {
+  background-color: var(--color-deep-green);
+  color: var(--color-white);
+  padding: 6rem 0;
+  text-align: center;
+}
+
+.pageHeader h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.pageHeader p {
+  font-size: 1.25rem;
+  opacity: 0.9;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.infoCard {
+  background: var(--color-white);
+  padding: 3rem;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  border: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+.infoIcon {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.infoTitle {
+  font-size: 1.5rem;
+  color: var(--color-deep-green);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.infoDesc {
+  color: var(--color-dark-gray);
+  line-height: 1.6;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.galleryItem {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  aspect-ratio: 4/3;
+  background-color: #f3f4f6;
+}
+
+.galleryImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.galleryImage:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+}

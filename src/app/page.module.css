@@ -1,0 +1,158 @@
+.hero {
+  position: relative;
+  background-color: var(--color-charcoal);
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  background-image: url('https://images.unsplash.com/photo-1620023473132-72352fa86dd6?auto=format&fit=crop&q=80&w=2000');
+  background-size: cover;
+  background-position: center;
+}
+
+.heroOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to right, rgba(11, 59, 36, 0.9), rgba(44, 62, 80, 0.7));
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  color: var(--color-white);
+  max-width: 800px;
+}
+
+.heroTitle {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.heroDesc {
+  font-size: 1.25rem;
+  margin-bottom: 2.5rem;
+  opacity: 0.9;
+  max-width: 600px;
+}
+
+.heroActions {
+  display: flex;
+  gap: 1rem;
+}
+
+.heroActions .btn-outline:hover {
+  background-color: var(--color-white);
+  color: var(--color-deep-green) !important;
+}
+
+.statsSection {
+  background-color: var(--color-white);
+  margin-top: -4rem;
+  position: relative;
+  z-index: 10;
+  padding: 0 !important;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--color-white);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.statCard {
+  padding: 3rem 2rem;
+  text-align: center;
+  border-right: 1px solid #e5e7eb;
+}
+
+.statCard:last-child {
+  border-right: none;
+}
+
+.statNumber {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--color-deep-green);
+  margin-bottom: 0.5rem;
+}
+
+.statLabel {
+  color: var(--color-dark-gray);
+  font-weight: 500;
+  font-size: 1.125rem;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.serviceCard {
+  background: var(--color-white);
+  padding: 2.5rem;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.serviceCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  border-color: var(--color-deep-green);
+}
+
+.serviceTitle {
+  font-size: 1.5rem;
+  color: var(--color-deep-green);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.serviceDesc {
+  color: var(--color-dark-gray);
+  line-height: 1.6;
+}
+
+.whyChooseUs {
+  background-color: var(--color-deep-green);
+  color: var(--color-white);
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.whyList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.whyList strong {
+  display: block;
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.whyList p {
+  opacity: 0.8;
+}
+
+@media (max-width: 992px) {
+  .heroTitle { font-size: 3rem; }
+  .statsGrid { grid-template-columns: 1fr; }
+  .statCard { border-right: none; border-bottom: 1px solid #e5e7eb; }
+  .servicesGrid { grid-template-columns: 1fr; }
+  .whyGrid { grid-template-columns: 1fr; }
+}

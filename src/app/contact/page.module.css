@@ -1,0 +1,113 @@
+.pageHeader {
+  background-color: var(--color-deep-green);
+  color: var(--color-white);
+  padding: 6rem 0;
+  text-align: center;
+}
+
+.pageHeader h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.pageHeader p {
+  font-size: 1.25rem;
+  opacity: 0.9;
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+.sectionTitle {
+  font-size: 2.25rem;
+  color: var(--color-deep-green);
+  margin-bottom: 1rem;
+}
+
+.sectionDesc {
+  font-size: 1.125rem;
+  color: var(--color-dark-gray);
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+.infoItems {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.infoItem {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.infoIcon {
+  font-size: 2rem;
+  background: var(--color-light-gray);
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.infoItem strong {
+  display: block;
+  font-size: 1.125rem;
+  color: var(--color-charcoal);
+  margin-bottom: 0.25rem;
+}
+
+.infoItem p {
+  color: var(--color-dark-gray);
+  line-height: 1.5;
+}
+
+.waLink {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: #25d366;
+  font-weight: 600;
+  transition: opacity var(--transition-fast);
+}
+
+.waLink:hover {
+  opacity: 0.8;
+}
+
+.emailLink {
+  color: var(--color-deep-green);
+  font-weight: 500;
+}
+
+.emailLink:hover {
+  text-decoration: underline;
+}
+
+.contactFormWrapper {
+  background: var(--color-white);
+  padding: 3rem;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  border: 1px solid #e5e7eb;
+}
+
+@media (max-width: 992px) {
+  .contactGrid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .contactFormWrapper {
+    padding: 2rem 1.5rem;
+  }
+}

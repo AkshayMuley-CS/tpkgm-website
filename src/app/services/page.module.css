@@ -1,0 +1,106 @@
+.pageHeader {
+  background-color: var(--color-deep-green);
+  color: var(--color-white);
+  padding: 6rem 0;
+  text-align: center;
+}
+
+.pageHeader h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.pageHeader p {
+  font-size: 1.25rem;
+  opacity: 0.9;
+}
+
+.serviceRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-bottom: 6rem;
+}
+
+.serviceRow:last-child {
+  margin-bottom: 0;
+}
+
+.serviceRowReverse .serviceContent {
+  order: 2;
+}
+
+.serviceRowReverse .serviceImage {
+  order: 1;
+}
+
+.serviceTitle {
+  font-size: 2rem;
+  color: var(--color-deep-green);
+  margin-bottom: 1.5rem;
+}
+
+.serviceDesc {
+  font-size: 1.125rem;
+  color: var(--color-dark-gray);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.featureList li {
+  position: relative;
+  padding-left: 1.5rem;
+  color: var(--color-charcoal);
+  font-weight: 500;
+}
+
+.featureList li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--color-deep-green);
+  font-weight: bold;
+}
+
+.serviceImage {
+  height: 500px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.serviceImage::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(11, 59, 36, 0.2);
+  border-radius: inherit;
+}
+
+@media (max-width: 992px) {
+  .serviceRow, .serviceRowReverse {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .serviceRowReverse .serviceContent {
+    order: 1;
+  }
+  
+  .serviceRowReverse .serviceImage {
+    order: 2;
+  }
+  
+  .serviceImage {
+    height: 350px;
+  }
+}
