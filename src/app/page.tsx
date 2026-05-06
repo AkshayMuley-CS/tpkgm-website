@@ -1,14 +1,19 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import styles from './page.module.css';
-import { siteContent } from '@/lib/siteContent';
 import HeroSlider from '@/components/HeroSlider';
+import { sanityFetch } from '@/lib/sanity';
 
-export default function Home() {
-  const { hero, services } = siteContent.home;
+export default async function Home() {
+  // Use the placeholder sanity fetch instead of static imports
+  const content: any = await sanityFetch({ query: 'home' });
+  const products: any[] = await sanityFetch({ query: 'products' });
+  
+  const { hero, services } = content;
 
   return (
     <>
-      <HeroSlider slides={hero.slides} heading={hero.heading} subheading={hero.subheading} />
+      <HeroSlider slides={hero?.slides || []} heading={hero?.heading} subheading={hero?.subheading} />
 
       <section className={`section ${styles.statsSection}`}>
         <div className={`container ${styles.statsGrid}`}>
@@ -35,7 +40,7 @@ export default function Home() {
           </p>
           
           <div className={styles.servicesGrid}>
-            {services.map((service, index) => (
+            {services?.map((service: any, index: number) => (
               <div key={index} className={styles.serviceCard}>
                 <h3 className={styles.serviceTitle}>{service.title}</h3>
                 <p className={styles.serviceDesc}>{service.description}</p>
@@ -44,6 +49,43 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Products Section added to Home */}
+      {products && products.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <h2 className="section-title">Our Products</h2>
+            <p className="section-subtitle">
+              Sourced globally, delivered locally.
+            </p>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginTop: '2rem' }}>
+              {products.map((product, index) => (
+                <div key={index} style={{ backgroundColor: '#fff', borderRadius: '8px', overflow: 'hidden', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
+                  <div style={{ position: 'relative', height: '200px', width: '100%' }}>
+                    {product.image ? (
+                      <Image
+                        src={product.image}
+                        alt={product.name}
+                        fill
+                        style={{ objectFit: 'cover' }}
+                      />
+                    ) : (
+                      <div style={{ width: '100%', height: '100%', backgroundColor: '#f0f0f0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                         <span>No Image</span>
+                      </div>
+                    )}
+                  </div>
+                  <div style={{ padding: '1.5rem' }}>
+                    <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--color-primary)' }}>{product.name}</h3>
+                    <p style={{ color: 'var(--color-dark-gray)' }}>{product.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className={`section ${styles.whyChooseUs}`}>
         <div className={`container ${styles.whyGrid}`}>

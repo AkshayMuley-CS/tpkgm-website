@@ -32,6 +32,10 @@ export default function Footer() {
       <div className={styles.footerBottom}>
         <div className="container">
           <p>&copy; {new Date().getFullYear()} T P Katruwar Ginning & Pressing Factory. All rights reserved.</p>
+          <div style={{ marginTop: '0.5rem', fontSize: '0.875rem', color: 'rgba(255,255,255,0.7)' }}>
+            <p>Developed by Akshay Muley</p>
+            <p>Contact: 8788412454</p>
+          </div>
         </div>
       </div>
     </footer>

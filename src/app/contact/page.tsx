@@ -1,12 +1,15 @@
 import ContactForm from '@/components/ContactForm';
 import styles from './page.module.css';
+import { sanityFetch } from '@/lib/sanity';
 
 export const metadata = {
   title: 'Contact Us | T P Katruwar',
   description: 'Get in touch with T P Katruwar Ginning & Pressing for inquiries and bulk orders.',
 };
 
-export default function Contact() {
+export default async function Contact() {
+  const content: any = await sanityFetch({ query: 'contact' });
+
   return (
     <>
       <div className={styles.pageHeader}>
@@ -30,7 +33,7 @@ export default function Contact() {
                 <div className={styles.infoIcon}>📍</div>
                 <div>
                   <strong>Location</strong>
-                  <p>T P Katruwar Ginning & Pressing Factory<br/>Manwath, Maharashtra, India</p>
+                  <p>{content?.address?.split('\n').map((line: string, i: number) => <span key={i}>{line}<br/></span>)}</p>
                 </div>
               </div>
 
@@ -38,7 +41,7 @@ export default function Contact() {
                 <div className={styles.infoIcon}>📞</div>
                 <div>
                   <strong>Phone / WhatsApp</strong>
-                  <p>+91 XXXXX XXXXX</p>
+                  <p>{content?.phone}</p>
                   <a 
                     href="https://wa.me/91XXXXXXXXXX" 
                     target="_blank" 
@@ -55,8 +58,8 @@ export default function Contact() {
                 <div>
                   <strong>Email</strong>
                   <p>
-                    <a href="mailto:info@tpkatruwar.com" className={styles.emailLink}>
-                      info@tpkatruwar.com
+                    <a href={`mailto:${content?.email}`} className={styles.emailLink}>
+                      {content?.email}
                     </a>
                   </p>
                 </div>

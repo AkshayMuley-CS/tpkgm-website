@@ -1,0 +1,36 @@
+
+> tpkgm@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 69s
+  Running TypeScript ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/8) ...
+  Generating static pages using 15 workers (2/8) 
+  Generating static pages using 15 workers (4/8) 
+Error occurred prerendering page "/infrastructure". Read more: https://nextjs.org/docs/messages/prerender-error
+Error: Dataset not found - Dataset "production" not found for project ID "1xyiuxn9"
+    at onResponse (D:\Projects\TPKGM\.next\server\chunks\ssr\_549b1932._.js:10:918)
+    at f (D:\Projects\TPKGM\.next\server\chunks\ssr\_549b1932._.js:10:1380)
+    at <unknown> (D:\Projects\TPKGM\.next\server\chunks\ssr\_549b1932._.js:10:1579)
+    at <unknown> (D:\Projects\TPKGM\.next\server\chunks\ssr\_549b1932._.js:10:1688)
+    at <unknown> (D:\Projects\TPKGM\.next\server\chunks\ssr\_549b1932._.js:2:1405)
+    at g.onreadystatechange (D:\Projects\TPKGM\.next\server\chunks\ssr\_549b1932._.js:2:1608)
+    at <unknown> (D:\Projects\TPKGM\.next\server\chunks\ssr\_549b1932._.js:2:237) {
+  response: [Object],
+  statusCode: 404,
+  responseBody: '{\n' +
+    '  "statusCode": 404,\n' +
+    '  "message": "Dataset \\"production\\" not found for project ID \\"1xyiuxn9\\"",\n' +
+    '  "error": "Dataset not found"\n' +
+    '}',
+  details: undefined,
+  digest: '2358630689'
+}
+Export encountered an error on /infrastructure/page: /infrastructure, exiting the build.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 76
+⨯ Next.js build worker exited with code: 3221226505 and signal: null

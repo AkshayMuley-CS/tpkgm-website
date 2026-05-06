@@ -1,13 +1,14 @@
 import styles from './page.module.css';
-import { siteContent } from '@/lib/siteContent';
+import { sanityFetch } from '@/lib/sanity';
 
 export const metadata = {
   title: 'About Us | T P Katruwar',
   description: 'Three generations of legacy in Cotton Ginning and Pressing located in Manwath, Maharashtra.',
 };
 
-export default function About() {
-  const { gen1, gen2, gen3 } = siteContent.about.generations;
+export default async function About() {
+  const content: any = await sanityFetch({ query: 'about' });
+  const { gen1, gen2, gen3 } = content?.generations || {};
 
   return (
     <>
@@ -49,24 +50,24 @@ export default function About() {
             <div className={styles.timelineItem}>
               <div className={styles.timelineDot}>1</div>
               <div className={styles.timelineContent}>
-                <h3>{gen1.title}</h3>
-                <p>{gen1.text}</p>
+                <h3>{gen1?.title}</h3>
+                <p>{gen1?.text}</p>
               </div>
             </div>
             
             <div className={styles.timelineItem}>
               <div className={styles.timelineDot}>2</div>
               <div className={styles.timelineContent}>
-                <h3>{gen2.title}</h3>
-                <p>{gen2.text}</p>
+                <h3>{gen2?.title}</h3>
+                <p>{gen2?.text}</p>
               </div>
             </div>
             
             <div className={styles.timelineItem}>
               <div className={styles.timelineDot}>3</div>
               <div className={styles.timelineContent}>
-                <h3>{gen3.title}</h3>
-                <p>{gen3.text}</p>
+                <h3>{gen3?.title}</h3>
+                <p>{gen3?.text}</p>
               </div>
             </div>
           </div>

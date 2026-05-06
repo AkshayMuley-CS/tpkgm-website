@@ -1,4 +1,4 @@
-import { siteContent } from '@/lib/siteContent';
+import { sanityFetch } from '@/lib/sanity';
 import styles from './page.module.css';
 
 export const metadata = {
@@ -6,10 +6,11 @@ export const metadata = {
   description: 'Explore our state-of-the-art machinery, storage capacity, and visual gallery.',
 };
 
-export default function Infrastructure() {
-  const { gallery } = siteContent.infrastructure;
+export default async function Infrastructure() {
+  const content: any = await sanityFetch({ query: 'infrastructure' });
+  const gallery = content?.gallery || {};
   // Convert object values to an array for simple mapping
-  const galleryImages = Object.values(gallery).filter(img => img !== "");
+  const galleryImages = (Object.values(gallery) as string[]).filter(img => typeof img === "string" && img !== "");
 
   return (
     <>
