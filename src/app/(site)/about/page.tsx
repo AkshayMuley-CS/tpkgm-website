@@ -1,14 +1,15 @@
+import Image from 'next/image';
 import styles from './page.module.css';
-import { sanityFetch } from '@/lib/sanity';
+import { siteContent } from '@/lib/siteContent';
 
 export const metadata = {
   title: 'About Us | T P Katruwar',
   description: 'Three generations of legacy in Cotton Ginning and Pressing located in Manwath, Maharashtra.',
 };
 
-export default async function About() {
-  const content: any = await sanityFetch({ query: 'about' });
-  const { gen1, gen2, gen3 } = content?.generations || {};
+export default function About() {
+  const { gen1, gen2, gen3 } = siteContent.about.generations;
+  const generations = [gen1, gen2, gen3];
 
   return (
     <>
@@ -33,8 +34,13 @@ export default async function About() {
               </p>
             </div>
             <div className={styles.aboutImageWrapper}>
-              <div className={styles.imagePlaceholder}>
-                <span style={{color: 'var(--color-white)', fontSize: '1.25rem', opacity: 0.8}}>Heritage of Quality</span>
+              <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: '300px' }}>
+                <Image
+                  src={siteContent.about.image}
+                  alt="Heritage of Quality"
+                  fill
+                  style={{ objectFit: 'cover', borderRadius: '8px' }}
+                />
               </div>
             </div>
           </div>
@@ -43,33 +49,19 @@ export default async function About() {
 
       <section className={`section ${styles.timelineSection}`}>
         <div className="container">
-          <h2 className="section-title">The Three Generations</h2>
+          <h2 className="section-title">The Generations</h2>
           <p className="section-subtitle">Tracing our growth from a local enterprise to a modernized industrial facility.</p>
           
           <div className={styles.timeline}>
-            <div className={styles.timelineItem}>
-              <div className={styles.timelineDot}>1</div>
-              <div className={styles.timelineContent}>
-                <h3>{gen1?.title}</h3>
-                <p>{gen1?.text}</p>
+            {generations.map((gen, index) => (
+              <div key={index} className={styles.timelineItem}>
+                <div className={styles.timelineDot}>{index + 1}</div>
+                <div className={styles.timelineContent}>
+                  <h3>{gen.title}</h3>
+                  <p>{gen.text}</p>
+                </div>
               </div>
-            </div>
-            
-            <div className={styles.timelineItem}>
-              <div className={styles.timelineDot}>2</div>
-              <div className={styles.timelineContent}>
-                <h3>{gen2?.title}</h3>
-                <p>{gen2?.text}</p>
-              </div>
-            </div>
-            
-            <div className={styles.timelineItem}>
-              <div className={styles.timelineDot}>3</div>
-              <div className={styles.timelineContent}>
-                <h3>{gen3?.title}</h3>
-                <p>{gen3?.text}</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>

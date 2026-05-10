@@ -1,7 +1,12 @@
 import Link from 'next/link';
 import styles from './Footer.module.css';
+import { siteContent } from '@/lib/siteContent';
 
 export default function Footer() {
+  const developerName = 'Akshay Muley';
+  const developerContact = '8788412454';
+  const { phone, emails } = siteContent.contact;
+
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.footerGrid}`}>
@@ -18,14 +23,15 @@ export default function Footer() {
             <li><Link href="/about">About Us</Link></li>
             <li><Link href="/services">Services</Link></li>
             <li><Link href="/infrastructure">Infrastructure</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
           </ul>
         </div>
         <div className={styles.footerCol}>
           <h4 className={styles.footerTitle}>Contact Us</h4>
           <ul className={styles.footerContact}>
             <li>Manwath, Maharashtra, India</li>
-            <li>info@tpkatruwar.com</li>
-            <li>+91 XXXXX XXXXX</li>
+            <li>{emails[0]}</li>
+            <li>{phone}</li>
           </ul>
         </div>
       </div>
@@ -33,8 +39,8 @@ export default function Footer() {
         <div className="container">
           <p>&copy; {new Date().getFullYear()} T P Katruwar Ginning & Pressing Factory. All rights reserved.</p>
           <div style={{ marginTop: '0.5rem', fontSize: '0.875rem', color: 'rgba(255,255,255,0.7)' }}>
-            <p>Developed by Akshay Muley</p>
-            <p>Contact: 8788412454</p>
+            <p>Developed by {developerName}</p>
+            <p>Contact: {developerContact}</p>
           </div>
         </div>
       </div>

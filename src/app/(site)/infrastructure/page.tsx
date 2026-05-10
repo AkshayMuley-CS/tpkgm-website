@@ -1,4 +1,4 @@
-import { sanityFetch } from '@/lib/sanity';
+import { siteContent } from '@/lib/siteContent';
 import styles from './page.module.css';
 
 export const metadata = {
@@ -6,11 +6,15 @@ export const metadata = {
   description: 'Explore our state-of-the-art machinery, storage capacity, and visual gallery.',
 };
 
-export default async function Infrastructure() {
-  const content: any = await sanityFetch({ query: 'infrastructure' });
-  const gallery = content?.gallery || {};
-  // Convert object values to an array for simple mapping
-  const galleryImages = (Object.values(gallery) as string[]).filter(img => typeof img === "string" && img !== "");
+export default function Infrastructure() {
+  const gallery = siteContent.infrastructure.gallery;
+  
+  const allImages = [
+    gallery.factoryExterior,
+    gallery.machinery1,
+    gallery.machinery2,
+    gallery.storageArea
+  ];
 
   return (
     <>
@@ -48,13 +52,13 @@ export default async function Infrastructure() {
           <h2 className="section-title">Visual Gallery</h2>
           <p className="section-subtitle">A glimpse into our facilities and operations.</p>
           
-          {galleryImages.length === 0 ? (
+          {allImages.length === 0 ? (
             <p style={{ textAlign: 'center', color: 'var(--color-dark-gray)' }}>No images available currently.</p>
           ) : (
             <div className={styles.galleryGrid}>
-              {galleryImages.map((src, idx) => (
+              {allImages.map((src: string, idx: number) => (
                 <div key={idx} className={styles.galleryItem}>
-                  <img src={src} alt={`Gallery Image $\\{idx + 1\\}`} className={styles.galleryImage} loading="lazy" />
+                  <img src={src} alt={`Gallery Image ${idx + 1}`} className={styles.galleryImage} loading="lazy" />
                 </div>
               ))}
             </div>

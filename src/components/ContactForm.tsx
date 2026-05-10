@@ -22,19 +22,11 @@ export default function ContactForm() {
     //    NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
     //    NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
 
-    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID';
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID';
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY';
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'service_tkrdk46';
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'template_ff28zes';
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || 'Y8MK-UTE4jRvQEGgA';
 
-    if (
-  serviceId === 'YOUR_SERVICE_ID' ||
-  templateId === 'YOUR_TEMPLATE_ID' ||
-  publicKey === 'YOUR_PUBLIC_KEY'
-) {
-  setStatus('error');
-  console.error('EmailJS environment variables not configured.');
-  return;
-}
+
 
     try {
       await emailjs.sendForm(

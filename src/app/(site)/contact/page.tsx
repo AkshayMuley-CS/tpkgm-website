@@ -1,14 +1,14 @@
 import ContactForm from '@/components/ContactForm';
 import styles from './page.module.css';
-import { sanityFetch } from '@/lib/sanity';
+import { siteContent } from '@/lib/siteContent';
 
 export const metadata = {
   title: 'Contact Us | T P Katruwar',
   description: 'Get in touch with T P Katruwar Ginning & Pressing for inquiries and bulk orders.',
 };
 
-export default async function Contact() {
-  const content: any = await sanityFetch({ query: 'contact' });
+export default function Contact() {
+  const { phone, emails, address } = siteContent.contact;
 
   return (
     <>
@@ -33,7 +33,7 @@ export default async function Contact() {
                 <div className={styles.infoIcon}>📍</div>
                 <div>
                   <strong>Location</strong>
-                  <p>{content?.address?.split('\n').map((line: string, i: number) => <span key={i}>{line}<br/></span>)}</p>
+                  <p>{address.split('\n').map((line: string, i: number) => <span key={i}>{line}<br/></span>)}</p>
                 </div>
               </div>
 
@@ -41,9 +41,9 @@ export default async function Contact() {
                 <div className={styles.infoIcon}>📞</div>
                 <div>
                   <strong>Phone / WhatsApp</strong>
-                  <p>{content?.phone}</p>
+                  <p>{phone}</p>
                   <a 
-                    href="https://wa.me/91XXXXXXXXXX" 
+                    href={`https://wa.me/${phone.replace(/\D/g, '')}`} 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className={styles.waLink}
@@ -57,11 +57,13 @@ export default async function Contact() {
                 <div className={styles.infoIcon}>✉️</div>
                 <div>
                   <strong>Email</strong>
-                  <p>
-                    <a href={`mailto:${content?.email}`} className={styles.emailLink}>
-                      {content?.email}
-                    </a>
-                  </p>
+                  {emails.map((email: string, idx: number) => (
+                    <p key={idx}>
+                      <a href={`mailto:${email}`} className={styles.emailLink}>
+                        {email}
+                      </a>
+                    </p>
+                  ))}
                 </div>
               </div>
             </div>
